@@ -5,28 +5,31 @@
  * Network-Only strict sur Intervals.icu, Gemini API et Google Apps Script.
  */
 
-const CACHE_NAME = "webbreath-v1";
+const CACHE_NAME = "webbreath-v2.1";
 
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./ecosystemLedger.js",
   "./catalog.js",
-  "./svgHelper.js",
-  "./k5Parser.js",
-  "./telemetryFusion.js",
-  "./engine.js",
-  "./vault.js",
-  "./outbox.js",
-  "./intervalsClient.js",
+  "./directoryBuilder.js",
   "./driveSync.js",
+  "./engine.js",
+  "./errorGuard.js",
   "./fallbackGenerator.js",
   "./geminiClient.js",
+  "./gemini-help-widget.js",
+  "./gemini-help-widget-init.js",
+  "./intervalsClient.js",
+  "./k5Parser.js",
   "./mdParser.js",
+  "./outbox.js",
   "./pacer.js",
-  "./directoryBuilder.js",
-  "./errorGuard.js",
+  "./svgHelper.js",
+  "./telemetryFusion.js",
+  "./vault.js",
   "./icon.svg",
   "./manifest.webmanifest",
 ];

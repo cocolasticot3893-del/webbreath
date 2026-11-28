@@ -39,6 +39,11 @@ import {
 import { parseK5Csv } from "./k5Parser.js";
 import { buildFreeSessionPlan } from "./mdParser.js";
 import { countOutbox, enqueueOutbox, flushOutbox } from "./outbox.js";
+import {
+  ECOSYSTEM_LEDGER_KEY,
+  readEcosystemLedger,
+  recordInterferenceEvent,
+} from "./ecosystemLedger.js";
 import { BoltChrono, BreathPacer } from "./pacer.js";
 import { buildBreathExerciseSvg } from "./svgHelper.js";
 import {
@@ -1326,6 +1331,11 @@ async function handleQueueOutbox() {
   renderStep3Report();
   if (!state.lastBuiltReport) return;
   await enqueueOutbox(state.lastBuiltReport.payload);
+  const rmtMode = String(state.lastBuiltReport?.payload?.name ?? "");
+  recordInterferenceEvent(
+    /isocapnic/i.test(rmtMode) ? "RMT_ISOCAPNIC" : "RMT_K5_MAX",
+    { mode: rmtMode || "RMT" }
+  );
   await refreshOutboxBadge();
   showToast("Séance enregistrée dans l'Outbox hors-ligne.", "success");
 }
@@ -1892,6 +1902,36 @@ function init() {
   renderFusionSummaryCard();
   refreshOutboxBadge();
   refreshReadinessFromIntervals();
+  initEcosystemBreathGuard();
+}
+
+function initEcosystemBreathGuard() {
+  if (typeof document === "undefined") return;
+  const renderGuard = () => {
+    const ledger = readEcosystemLedger();
+    const snaRed = ledger.readinessFlags?.sna === "RED";
+    let banner = document.getElementById("ecosystem-ledger-banner");
+    if (!snaRed) {
+      if (banner) banner.hidden = true;
+      return;
+    }
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "ecosystem-ledger-banner";
+      banner.className = "error-banner";
+      banner.setAttribute("role", "status");
+      const main = document.querySelector("main") || document.body;
+      main.prepend(banner);
+    }
+    banner.hidden = false;
+    banner.textContent =
+      "Garde-fou WebBreath (SNA Rouge) : Isocapnic VIH déconseillé — privilégier Vagal Mobility (4s IN / 8s EX).";
+  };
+
+  renderGuard();
+  globalThis.addEventListener?.("storage", (ev) => {
+    if (ev?.key === ECOSYSTEM_LEDGER_KEY) renderGuard();
+  });
 }
 
 if (typeof document !== "undefined") {
