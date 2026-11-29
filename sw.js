@@ -1,11 +1,11 @@
-/**
+﻿/**
  * Service Worker offline-first pour WebBreath.
- * Stratégie Cache-First sur les assets statiques versionnés de même origine
- * pour un fonctionnement instantané et 100 % autonome hors-ligne.
+ * StratÃ©gie Cache-First sur les assets statiques versionnÃ©s de mÃªme origine
+ * pour un fonctionnement instantanÃ© et 100 % autonome hors-ligne.
  * Network-Only strict sur Intervals.icu, Gemini API et Google Apps Script.
  */
 
-const CACHE_NAME = "webbreath-v2.1";
+const CACHE_NAME = "webbreath-v2.3";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -35,7 +35,7 @@ const PRECACHE_ASSETS = [
 ];
 
 /**
- * Pré-cache tous les assets applicatifs locaux lors de l'installation
+ * PrÃ©-cache tous les assets applicatifs locaux lors de l'installation
  * en contournant le cache HTTP navigateur.
  */
 self.addEventListener("install", (event) => {
@@ -48,7 +48,7 @@ self.addEventListener("install", (event) => {
             const response = await fetch(assetUrl, { cache: "no-cache" });
             if (!response.ok) {
               throw new Error(
-                `Échec du pré-cache (${response.status}) : ${assetUrl}`
+                `Ã‰chec du prÃ©-cache (${response.status}) : ${assetUrl}`
               );
             }
             return cache.put(assetUrl, response);
@@ -60,7 +60,7 @@ self.addEventListener("install", (event) => {
 });
 
 /**
- * Purge les anciens caches lors de l'activation et prend le contrôle des clients.
+ * Purge les anciens caches lors de l'activation et prend le contrÃ´le des clients.
  */
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -78,7 +78,7 @@ self.addEventListener("activate", (event) => {
 });
 
 /**
- * Vérifie si la requête cible un hôte API externe à traiter en Network-Only strict.
+ * VÃ©rifie si la requÃªte cible un hÃ´te API externe Ã  traiter en Network-Only strict.
  * @param {URL} url
  * @returns {boolean}
  */
@@ -94,8 +94,8 @@ function isNetworkOnlyHost(url) {
 }
 
 /**
- * Stratégie Cache-First pour les assets statiques de même origine,
- * avec repli réseau et mise en cache opportuniste des ressources valides.
+ * StratÃ©gie Cache-First pour les assets statiques de mÃªme origine,
+ * avec repli rÃ©seau et mise en cache opportuniste des ressources valides.
  * Network-Only pour les API externes exclues.
  */
 self.addEventListener("fetch", (event) => {
@@ -111,7 +111,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-Only strict sur les API externes ou requêtes cross-origin
+  // Network-Only strict sur les API externes ou requÃªtes cross-origin
   if (isNetworkOnlyHost(url) || url.origin !== self.location.origin) {
     return;
   }
