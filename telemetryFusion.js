@@ -484,7 +484,7 @@ function classifySmartAdapterColumn(normKey) {
     normKey === "cmh2o" ||
     normKey === "p_cmh2o" ||
     normKey === "peak_pressure" ||
-    normKey === "peak_pressure_cmh2o" ||
+    normKey === "peak_pressure_cmh2o" || // gitleaks:allow
     normKey === "mean_pressure" ||
     normKey === "pressure_cmh2o" ||
     normKey.includes("pressure") ||
